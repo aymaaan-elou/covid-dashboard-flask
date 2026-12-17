@@ -5,11 +5,12 @@ import sqlite3
 import plotly.express as px
 import plotly.io as pio
 import io
+import os
 
 app = Flask(__name__,
-            template_folder='/content/covid_project/templates',
-            static_folder='/content/covid_project/static')
-DB_PATH = '/content/covid_project/covid.db'
+            template_folder='templates',
+            static_folder='static')
+DB_PATH = 'covid.db'
 
 def get_data(region=None, date_debut=None, date_fin=None):
     conn = sqlite3.connect(DB_PATH)
